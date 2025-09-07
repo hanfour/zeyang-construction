@@ -33,7 +33,22 @@ const ProjectCard: React.FC<{
 
   // Get project data (detailed or basic)
   const detailedProject = projectDetails[project.uuid];
-  const currentProject = detailedProject || project;
+  const parseCustomFields = (customFields: any) => {
+    if (!customFields) return [];
+    if (typeof customFields === 'string') {
+      try {
+        return JSON.parse(customFields);
+      } catch {
+        return [];
+      }
+    }
+    return Array.isArray(customFields) ? customFields : [];
+  };
+
+  const currentProject = {
+    ...(detailedProject || project),
+    custom_fields: parseCustomFields((detailedProject || project).custom_fields)
+  };
   const isLoadingMore = loadingDetails.has(project.uuid);
   
   // Memoize all available images to prevent recalculation
@@ -59,7 +74,7 @@ const ProjectCard: React.FC<{
               <div className="aspect-[4/3] overflow-hidden">
                 <img 
                   src={getImageUrl(allImages[0].file_path)} 
-                  alt={`${project.title} 圖片`}
+                  alt={`${project.name} 圖片`}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
@@ -71,7 +86,7 @@ const ProjectCard: React.FC<{
                   <CustomCarousel
                     images={allImages.map(img => ({
                       file_path: getImageUrl(img.file_path),
-                      alt: `${project.title} 圖片`
+                      alt: `${project.name} 圖片`
                     }))}
                     config={{
                       container: { 
@@ -99,7 +114,7 @@ const ProjectCard: React.FC<{
                   <CustomCarousel
                     images={allImages.map(img => ({
                       file_path: getImageUrl(img.file_path),
-                      alt: `${project.title} 圖片`
+                      alt: `${project.name} 圖片`
                     }))}
                     config={{
                       container: { 
@@ -141,7 +156,7 @@ const ProjectCard: React.FC<{
         <div className="pt-8 lg:p-6 flex-1 flex flex-col justify-end">
           <div className="mb-4 flex items-end justify-start space-x-8">
             <h4 className="text-main-title-mobile lg:text-main-title-desktop font-bold text-gray-900 tracking-[0.25em]">
-              {project.title}
+              {project.name}
             </h4>
             <div className="text-sub-title-mobile lg:text-sub-title-desktop text-primary-more font-medium">
               / {project.year || '---'}
@@ -329,11 +344,15 @@ const ProjectsPage: React.FC = () => {
     try {
       setLoading(true);
       const response = await projectService.getProjects({
-        display_page: '澤暘作品'
+        display_page: '澤暘作品',
+        format: 'frontend' as any  // 使用前端格式
       });
       
-      if (response.success && response.data?.items && response.data.items.length > 0) {
-        setProjects(response.data.items);
+      // 同時支援兩種格式
+      const projectItems = response.data?.items || response.data?.projects;
+      
+      if (response.success && projectItems && projectItems.length > 0) {
+        setProjects(projectItems);
         setError(null);
       } else {
         // 如果沒有資料，使用預設資料
@@ -377,9 +396,14 @@ const ProjectsPage: React.FC = () => {
       const response = await projectService.getProject(projectUuid);
       
       if (response.success && response.data?.project) {
+        const project = response.data.project;
+        const processedProject = {
+          ...project,
+          custom_fields: project.custom_fields ? (typeof project.custom_fields === 'string' ? JSON.parse(project.custom_fields) : project.custom_fields) : []
+        };
         setProjectDetails(prev => ({
           ...prev,
-          [projectUuid]: response.data!.project
+          [projectUuid]: processedProject
         }));
       }
     } catch (err) {

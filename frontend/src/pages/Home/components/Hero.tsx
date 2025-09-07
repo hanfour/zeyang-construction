@@ -101,11 +101,8 @@ const Hero: React.FC = () => {
                     willChange: 'transform',
                   }}
                 >
-                  <h1 className="text-main-title-mobile lg:text-main-title-desktop font-light tracking-[4px] sm:tracking-[6px] md:tracking-[8px] lg:tracking-[10px] mb-4 sm:mb-6 md:mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
-                    澤暘建設
-                  </h1>
                   <p className="text-main-large-title-mobile lg:text-main-large-title-desktop  font-bold tracking-[3px] sm:tracking-[4px] md:tracking-[6px] lg:tracking-[8px] opacity-90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
-                    誠信築基・匠心營造
+                    用心品質・創新價值
                   </p>
                 </div>
               </div>
@@ -113,13 +110,19 @@ const Hero: React.FC = () => {
           </div>
           
           {/* Logo Container - 10% width */}
-          <div className="relative w-[10%] h-full hidden lg:flex items-center justify-center bg-white">
+          <div className="relative w-[10%] h-full hidden lg:flex flex-col items-center justify-center bg-white">
             <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center logo-shine">
               <img 
                 src="/images/logo-icon-brand.svg" 
                 alt="澤暘建設 Logo" 
                 className="w-full h-full object-contain"
               />
+            </div>
+            <div className="w-20 md:w-24">
+              <img src="/images/zeyang_ch.svg" alt="澤暘建設" className="w-full object-cover" />
+              <h1 className="!hidden text-main-content-mobile lg:text-content-desktop font-light tracking-[4px] sm:tracking-[6px] md:tracking-[8px] lg:tracking-[10px] mb-4 sm:mb-6 md:mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">
+                澤暘建設
+              </h1>
             </div>
           </div>
         </div>

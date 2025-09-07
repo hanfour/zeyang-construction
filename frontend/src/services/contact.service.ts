@@ -71,7 +71,8 @@ class ContactService {
     }
 
     // Use axios directly for blob response to avoid JSON parsing issues
-    const response = await axios.get(`${api.baseURL || 'http://localhost:5001/api'}/contacts/export?${params.toString()}`, {
+    const apiUrl = import.meta.env.VITE_API_URL || '/api';
+    const response = await axios.get(`${apiUrl}/contacts/export?${params.toString()}`, {
       responseType: 'blob',
       headers: {
         'Authorization': `Bearer ${localStorage.getItem('accessToken')}`,

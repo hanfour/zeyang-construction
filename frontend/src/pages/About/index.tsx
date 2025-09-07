@@ -8,9 +8,9 @@ import NavigationMenu from '@/components/Layout/NavigationMenu';
 const aboutSections = {
   homeDreams: {
     title: "HOME OF DREAMS",
-    subtitle: "誠信築基\n匠心營造",
+    subtitle: "用心品質\n創新價值",
     content: [
-      "澤暘建設深耕土地多年\n30年來鐫刻無數大台北地標\n我們相信，好的住宅不僅是建築本身，\n更是生活價值的延伸與呈現。",
+      "澤暘建設深耕土地多年\n相信好的住宅不僅是建築本身，\n更是生活價值的延伸與呈現。",
       "未來澤暘將持續以踏實的腳步前行，\n創造符合現代人需求、兼具舒適與美感的生活空間，\n讓建築經得起時光焠鍊，成就永恆地標之美，\n讓每一位住進「澤暘」的家人所見所感皆如所願\n建築質感、生活價值兼具，打從心底感到幸福"
     ],
     image: "/images/about/img-home.png"
@@ -20,7 +20,7 @@ const aboutSections = {
     subtitle: "澤暘建設\n江德成 總經理",
     verticalText: "將夢想建築化作現實中的動人詩篇\n只為實現心中的理想之作——\n到對建築由裡到外的細膩雕琢\n從對選地的嚴苛挑剔",
     experiences: [
-      "保陽建設 總經理",
+      "咊暘建設 總經理",
       "金樹機構 執行長", 
       "梅齡建設 副總經理",
       "江氏建設 創辦人之一兼執行副總"
@@ -164,7 +164,7 @@ const AboutPage: React.FC = () => {
             <div className="order-2 lg:order-2 lg:col-span-3 flex items-center overflow-hidden" data-aos-anchor="#homeDreams" data-aos="zoom-in" data-aos-delay="200">
               <img 
                 src={aboutSections.homeDreams.image}
-                alt="澤暘建設 - 誠信築基 匠心營造"
+                alt="澤暘建設 - 用心品質·創新價值"
                 className="w-full h-auto object-cover object-bottom max-h-[360px] lg:max-h-none"
               />
             </div>
@@ -183,9 +183,9 @@ const AboutPage: React.FC = () => {
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center lg:items-end">
             {/* Left Column - Text Content with Image */}
             <div className="order-3 lg:order-1 w-full flex flex-col justify-end flex-1 lg:translate-y-24">
-              <div className="space-y-6 flex flex-row lg:flex-col">
+              <div className="lg:space-y-6 flex flex-col" data-aos-anchor="#president" data-aos="fade-up" data-aos-delay="200">
                 {/* Vertical Text Content */}
-                <div className="order-last lg:order-first flex-1 flex justify-center space-x-4 text-black leading-relaxed text-content-mobile lg:text-content-desktop lg:translate-y-16 z-20" data-aos-anchor="#president" data-aos="fade-up" data-aos-delay="200">
+                <div className="order-last lg:order-first flex-1 flex justify-center space-x-4 text-black leading-relaxed text-content-mobile lg:text-content-desktop -translate-y-[25%] lg:translate-y-16 z-20">
                   <p style={{ writingMode: 'vertical-rl' }}>
                     {aboutSections.president.verticalText.split('\n').map((line, i) => (
                       <React.Fragment key={i}>
@@ -194,6 +194,9 @@ const AboutPage: React.FC = () => {
                       </React.Fragment>
                     ))}
                   </p>
+                  <div className="w-16 lg:w-24">
+                    <img src="/images/about/sign.png" alt="" className="w-full h-auto object-cover" />
+                  </div>
                 </div>
                 
                 {/* Bottom Image */}
@@ -201,7 +204,7 @@ const AboutPage: React.FC = () => {
                   <img 
                     src={aboutSections.president.bottomImage}
                     alt="建築設計"
-                    className="w-full h-auto object-cover"
+                    className="w-5/12 lg:w-full h-auto object-cover"
                   />
                 </div>
               </div>

@@ -71,8 +71,8 @@ describe('About Page', () => {
   it('renders HOME OF DREAMS section content', () => {
     renderWithProviders(<About />);
     
-    expect(screen.getByText('誠信築基')).toBeInTheDocument();
-    expect(screen.getByText('匠心營造')).toBeInTheDocument();
+    expect(screen.getByText('用心品質')).toBeInTheDocument();
+    expect(screen.getByText('創新價值')).toBeInTheDocument();
     expect(screen.getByText(/澤暘建設深耕土地多年/)).toBeInTheDocument();
   });
 
@@ -81,7 +81,7 @@ describe('About Page', () => {
     
     expect(screen.getByText('澤暘建設')).toBeInTheDocument();
     expect(screen.getByText('江德成 總經理')).toBeInTheDocument();
-    expect(screen.getByText('保陽建設 總經理')).toBeInTheDocument();
+    expect(screen.getByText('咊暘建設 總經理')).toBeInTheDocument();
     expect(screen.getByText('金樹機構 執行長')).toBeInTheDocument();
   });
 

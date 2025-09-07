@@ -16,8 +16,8 @@ export const defaultProjects: Project[] = [
     is_featured: 1,
     main_image: {
       id: 'img-songjiang-main',
-      file_path: '/images/project/澤暘松江.webp',
-      file_name: '澤暘松江.webp',
+      file_path: 'https://zeyanggroup.com.tw/images/project/澤暘松江.webp',
+      file_name: 'zeyang-songjiang.webp',
       mime_type: 'image/webp',
       size: 0,
       type: 'main' as const,
@@ -27,7 +27,7 @@ export const defaultProjects: Project[] = [
     images: [
       {
         id: 'img-songjiang-2',
-        file_path: '/images/project/img-work-1.png',
+        file_path: 'https://zeyanggroup.com.tw/images/project/img-work-1.png',
         file_name: 'img-work-1.png',
         mime_type: 'image/png',
         size: 0,
@@ -37,7 +37,7 @@ export const defaultProjects: Project[] = [
       },
       {
         id: 'img-songjiang-3',
-        file_path: '/images/project/img-work-2.png',
+        file_path: 'https://zeyanggroup.com.tw/images/project/img-work-2.png',
         file_name: 'img-work-2.png',
         mime_type: 'image/png',
         size: 0,

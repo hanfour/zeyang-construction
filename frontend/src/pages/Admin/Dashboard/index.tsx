@@ -55,7 +55,9 @@ const Dashboard: React.FC = () => {
       ]);
 
       if (projectsRes.success && projectsRes.data) {
-        setRecentProjects(projectsRes.data.items);
+        // Handle both formats: items or projects
+        const projects = projectsRes.data.items || projectsRes.data.projects || [];
+        setRecentProjects(projects);
         
         // Fetch total stats
         const allProjectsRes = await projectService.getProjects({ limit: 1 });
@@ -65,7 +67,7 @@ const Dashboard: React.FC = () => {
           setStats(prev => ({
             ...prev,
             totalProjects: allProjectsRes.data!.pagination.total,
-            totalViews: projectsRes.data.items.reduce((sum, p) => sum + p.view_count, 0),
+            totalViews: projects.reduce((sum, p) => sum + (p.view_count || 0), 0),
           }));
         }
         
@@ -78,7 +80,9 @@ const Dashboard: React.FC = () => {
       }
 
       if (contactsRes.success && contactsRes.data) {
-        setRecentContacts(contactsRes.data.items);
+        // Handle both formats: items or contacts
+        const contacts = contactsRes.data.items || contactsRes.data.contacts || [];
+        setRecentContacts(contacts);
         
         // Fetch unread count
         const unreadRes = await contactService.getContacts({ is_read: false, limit: 1 });
@@ -86,16 +90,18 @@ const Dashboard: React.FC = () => {
         if (unreadRes.success && unreadRes.data) {
           setStats(prev => ({
             ...prev,
-            totalContacts: contactsRes.data!.pagination.total,
-            unreadContacts: unreadRes.data!.pagination.total,
+            totalContacts: contactsRes.data!.pagination?.total || 0,
+            unreadContacts: unreadRes.data!.pagination?.total || 0,
           }));
         }
       }
 
-      if (tagsRes.success && tagsRes.data && tagsRes.data.items) {
+      if (tagsRes.success && tagsRes.data) {
+        // Handle both formats: items or direct array
+        const tags = Array.isArray(tagsRes.data) ? tagsRes.data : (tagsRes.data.items || []);
         setStats(prev => ({
           ...prev,
-          totalTags: tagsRes.data!.items.length,
+          totalTags: tags.length,
         }));
       }
     } catch (error) {
@@ -157,7 +163,7 @@ const Dashboard: React.FC = () => {
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
         {statCards.map((stat) => (
           <Link
-            key={stat.title}
+            key={stat.name}
             to={stat.href}
             className="relative bg-white p-6 rounded-lg shadow hover:shadow-lg transition-shadow"
           >
@@ -166,7 +172,7 @@ const Dashboard: React.FC = () => {
                 <stat.icon className="h-6 w-6 text-white" />
               </div>
               <div className="ml-4">
-                <p className="text-sm font-medium text-gray-500">{stat.title}</p>
+                <p className="text-sm font-medium text-gray-500">{stat.name}</p>
                 <p className="text-2xl font-semibold text-gray-900">{stat.value}</p>
                 {stat.badge && (
                   <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-100 text-red-800 mt-1">
@@ -200,7 +206,7 @@ const Dashboard: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <h3 className="text-sm font-medium text-gray-900">
-                        {project.title}
+                        {project.name}
                       </h3>
                       <p className="text-sm text-gray-500 mt-1">
                         {project.category} • {project.location}

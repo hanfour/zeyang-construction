@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface Project {
   id: number;
-  title: string;
+  name: string;
   subtitle?: string;
   category: string;
   status: string;
@@ -59,7 +59,7 @@ const HotProjects: React.FC = () => {
       
       try {
         setIsLoading(true);
-        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001/api';
+        const apiUrl = import.meta.env.VITE_API_URL || '/api';
         const response = await fetch(`${apiUrl}/projects/featured?limit=6&display_page=澤暘作品`);
         
         if (!isMounted) return;
@@ -69,8 +69,8 @@ const HotProjects: React.FC = () => {
         }
         const data = await response.json();
         
-        // 檢查響應結構：{ success: true, data: { items: [] } }
-        const projectsArray = data.success && data.data && data.data.items ? data.data.items : [];
+        // 檢查響應結構：{ success: true, data: { projects: [] } }
+        const projectsArray = data.success && data.data && data.data.projects ? data.data.projects : [];
         
         if (projectsArray.length > 0) {
           setProjects(projectsArray);
@@ -351,7 +351,7 @@ const HotProjects: React.FC = () => {
                       {project.main_image ? (
                         <img 
                           src={getImageUrl(project.main_image.file_path)}
-                          alt={project.title}
+                          alt={project.name}
                           className="w-full h-full object-cover"
                           style={{ transform: 'scale(1.1)' }}
                           onError={(e) => {
@@ -360,13 +360,13 @@ const HotProjects: React.FC = () => {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-gray-500">
-                          {project.title}
+                          {project.name}
                         </div>
                       )}
                       
                       {/* 專案資訊覆蓋層 - 隱藏 */}
                       {/* <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-8">
-                        <h3 className="text-white text-2xl lg:text-3xl font-bold mb-2">{project.title}</h3>
+                        <h3 className="text-white text-2xl lg:text-3xl font-bold mb-2">{project.name}</h3>
                         <p className="text-white/90 text-content-mobile lg:text-content-desktop">{project.description}</p>
                       </div> */}
                     </div>
@@ -412,7 +412,7 @@ const HotProjects: React.FC = () => {
               onClick={() => {
                 const currentProject = projects[currentSlideIndex % projects.length];
                 if (currentProject) {
-                  window.location.href = `#/projects?project=${currentProject.id}`;
+                  window.location.href = `projects?project=${currentProject.id}`;
                 }
               }}
               className="block hover:scale-105 transition-transform duration-300"
@@ -423,7 +423,7 @@ const HotProjects: React.FC = () => {
                 </div>
                 <div className="text-center">
                   <div className="text-content-mobile lg:text-content-desktop font-bold min-w-[8.25em] tracking-wider">
-                    {!isLoading && projects[currentSlideIndex % projects.length]?.title}
+                    {!isLoading && projects[currentSlideIndex % projects.length]?.name}
                   </div>
                 </div>
               </div>

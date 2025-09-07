@@ -23,7 +23,9 @@ export interface PaginationInfo {
 }
 
 export interface PaginatedResponse<T> {
-  items: T[];
+  items?: T[];
+  contacts?: T[];  // 支援 contacts 欄位
+  projects?: T[];  // 支援 projects 欄位
   pagination: PaginationInfo;
 }
 
@@ -49,7 +51,7 @@ export interface Project {
   id: number;
   uuid: string;
   slug: string;
-  title: string;
+  name: string;
   subtitle?: string;
   category?: '住宅' | '商辦' | '公共工程' | '其他';
   status?: 'planning' | 'pre_sale' | 'on_sale' | 'sold_out' | 'completed';
@@ -178,7 +180,7 @@ export interface ContactFormData {
 }
 
 export interface ProjectFormData {
-  title: string;
+  name: string;
   subtitle?: string;
   category?: Project['category'];
   status?: Project['status'];

@@ -37,13 +37,17 @@ const DevelopmentPage: React.FC = () => {
           display_page: '開發專區',
           orderBy: 'created_at',
           orderDir: 'DESC',
-          limit: 10
+          limit: 10,
+          format: 'frontend' as any  // 使用前端格式
         });
 
         if (!isMounted) return;
 
-        if (response.success && response.data && response.data.items.length > 0) {
-          setProjects(response.data.items);
+        // 同時支援兩種格式
+        const projectItems = response.data?.items || response.data?.projects;
+
+        if (response.success && projectItems && projectItems.length > 0) {
+          setProjects(projectItems);
         } else {
           // 如果沒有資料，使用預設資料
           const defaultProject = getDefaultProjects('development');
@@ -80,7 +84,7 @@ const DevelopmentPage: React.FC = () => {
       title: "開發專區"
     },
     centralContent: {
-      text: "精挑細選市中心黃金地段，打造品質卓越的高端住宅代表作\n以下為澤暘籌備中的都更專案，敬請期待"
+      text: "精挑細選市中心黃金地段，打造品質卓越的高端住宅代表作\n以下為澤暘籌備中的專案，敬請期待"
     },
     backgroundImage: "/images/development/top-bn-develop.png"
   };
@@ -142,7 +146,7 @@ const DevelopmentPage: React.FC = () => {
                     {project.main_image ? (
                       <img 
                         src={getImageUrl(project.main_image.file_path)}
-                        alt={project.title}
+                        alt={project.name}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => {
                           // 如果主圖載入失敗，嘗試使用第一張圖片
@@ -153,7 +157,7 @@ const DevelopmentPage: React.FC = () => {
                             e.currentTarget.style.display = 'none';
                             e.currentTarget.parentElement!.innerHTML = `
                               <div class="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
-                                <div class="text-gray-500">${project.title}</div>
+                                <div class="text-gray-500">${project.name}</div>
                               </div>
                             `;
                           }
@@ -162,20 +166,20 @@ const DevelopmentPage: React.FC = () => {
                     ) : project.images && project.images.length > 0 ? (
                       <img 
                         src={getImageUrl(project.images[0].file_path)}
-                        alt={project.title}
+                        alt={project.name}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         onError={(e) => {
                           e.currentTarget.style.display = 'none';
                           e.currentTarget.parentElement!.innerHTML = `
                             <div class="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
-                              <div class="text-gray-500">${project.title}</div>
+                              <div class="text-gray-500">${project.name}</div>
                             </div>
                           `;
                         }}
                       />
                     ) : (
                       <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
-                        <div className="text-gray-500">{project.title}</div>
+                        <div className="text-gray-500">{project.name}</div>
                       </div>
                     )}
                     

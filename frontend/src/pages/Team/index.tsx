@@ -127,12 +127,12 @@ const TeamPage: React.FC = () => {
       logoAlt: "台灣大林組營造",
       title: "台灣大林組營造",
       description: "擁有逾130年歷史的日本建設龍頭，以職人工藝精神，精鑄無數世界地標，實績涵蓋：頂級酒店、超高層地標與高端住宅。",
-      category: "營造顧問"
+      category: "營建顧問"
     },
     {
       logoSrc: "/images/team/logo-h.png",
-      logoAlt: "豐立工程營造",
-      title: "豐立工程營造",
+      logoAlt: "豐立工程顧問",
+      title: "豐立工程顧問",
       description: "秉持安全、經濟及施工性均衡兼顧的設計理念，靈活因應現場施工狀況，並運用最先進的技術提出最佳解方。",
       category: "結構設計"
     },

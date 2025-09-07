@@ -1,7 +1,6 @@
 import{r as g,j as e,H as h,M as p,N as j,R as x}from"./index-By57yhN3.js";import{P as f}from"./PageBanner-h9Zt4JHM.js";const a={homeDreams:{title:"HOME OF DREAMS",subtitle:`誠信築基
 匠心營造`,content:[`澤暘建設深耕土地多年
-30年來鐫刻無數大台北地標
-我們相信，好的住宅不僅是建築本身，
+相信好的住宅不僅是建築本身，
 更是生活價值的延伸與呈現。`,`未來澤暘將持續以踏實的腳步前行，
 創造符合現代人需求、兼具舒適與美感的生活空間，
 讓建築經得起時光焠鍊，成就永恆地標之美，

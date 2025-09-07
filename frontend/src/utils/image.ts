@@ -2,7 +2,7 @@
  * Image utility functions for handling image URLs and paths
  */
 
-const IMAGE_BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL || 'http://localhost:5001/uploads';
+const IMAGE_BASE_URL = import.meta.env.VITE_IMAGE_BASE_URL || '';
 
 /**
  * Convert relative image path to full URL
@@ -14,20 +14,29 @@ export const getImageUrl = (relativePath: string): string => {
     return '';
   }
   
-  // If path is already absolute, return as-is
+  // If path contains the domain, extract the path part
+  if (relativePath.includes('zeyanggroup.com.tw')) {
+    const url = new URL(relativePath);
+    return url.pathname;
+  }
+  
+  // If path is already absolute HTTP/HTTPS, return as-is
   if (relativePath.startsWith('http')) {
     return relativePath;
   }
   
-  // If path starts with /images/, it's a local static file in public folder
-  if (relativePath.startsWith('/images/')) {
+  // If path starts with /uploads/ or /images/, return as-is
+  if (relativePath.startsWith('/uploads/') || relativePath.startsWith('/images/')) {
     return relativePath;
   }
   
-  // Remove leading slash if present
-  const cleanPath = relativePath.startsWith('/') ? relativePath.slice(1) : relativePath;
+  // If IMAGE_BASE_URL is set and path doesn't start with /, add it
+  if (IMAGE_BASE_URL && !relativePath.startsWith('/')) {
+    return `${IMAGE_BASE_URL}/${relativePath}`;
+  }
   
-  return `${IMAGE_BASE_URL}/${cleanPath}`;
+  // Otherwise return the path as-is
+  return relativePath;
 };
 
 /**

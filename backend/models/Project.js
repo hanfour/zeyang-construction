@@ -24,7 +24,7 @@ class Project {
         p.id,
         p.uuid,
         p.slug,
-        p.title,
+        p.name,
         p.subtitle,
         p.category,
         p.status,
@@ -301,7 +301,7 @@ class Project {
   static async create(data, userId) {
     return await transaction(async (connection) => {
       const {
-        title,
+        name,
         subtitle,
         category,
         status = 'planning',
@@ -324,19 +324,19 @@ class Project {
 
       // Generate unique identifiers
       const uuid = require('crypto').randomUUID();
-      const slug = `${title.toLowerCase().replace(/\s+/g, '-')}-${Date.now()}`;
+      const slug = `${name.toLowerCase().replace(/\s+/g, '-')}-${Date.now()}`;
 
       // Insert project with database schema fields
       const [projectResult] = await connection.execute(
         `INSERT INTO projects (
-          uuid, slug, title, subtitle, category, status, display_page, location, base_address, year, area,
+          uuid, slug, name, subtitle, category, status, display_page, location, base_address, year, area,
           floor_plan_info, unit_count, display_order, view_count, is_active, is_featured,
           facebook_page, booking_phone, info_website, created_by, updated_by
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           uuid,
           slug,
-          title,
+          name,
           subtitle || null,
           category || null,
           status,
@@ -415,7 +415,7 @@ class Project {
 
       const project = existing[0];
       const {
-        title,
+        name,
         subtitle,
         category,
         status,
@@ -443,9 +443,9 @@ class Project {
       const updateFields = [];
       const updateParams = [];
 
-      if (title !== undefined) {
-        updateFields.push('title = ?');
-        updateParams.push(title);
+      if (name !== undefined) {
+        updateFields.push('name = ?');
+        updateParams.push(name);
       }
 
       if (subtitle !== undefined) {

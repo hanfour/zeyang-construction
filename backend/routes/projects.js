@@ -10,7 +10,7 @@ const { USER_ROLES, SUCCESS_MESSAGES, PROJECT_CATEGORIES, PROJECT_STATUS } = req
 
 // Validation rules
 const createProjectValidation = [
-  body('title').notEmpty().withMessage('Title is required').trim(),
+  body('name').notEmpty().withMessage('Name is required').trim(),
   body('category').optional()
     .custom(value => {
       if (value === null || value === undefined || value === '') return true;
@@ -34,7 +34,7 @@ const createProjectValidation = [
 
 const updateProjectValidation = [
   param('identifier').notEmpty(),
-  body('title').optional().trim(),
+  body('name').optional().trim(),
   body('subtitle').optional().trim(),
   body('category').optional()
     .custom(value => {

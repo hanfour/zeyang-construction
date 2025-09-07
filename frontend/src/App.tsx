@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { HashRouter } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HelmetProvider } from 'react-helmet-async';
 import { Toaster } from 'react-hot-toast';
@@ -7,6 +7,7 @@ import AOS from 'aos';
 import 'aos/dist/aos.css';
 import Router from './router';
 import { AuthProvider } from './contexts/AuthContext';
+import ScrollToTop from './components/Common/ScrollToTop';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -31,9 +32,10 @@ function App() {
   return (
     <HelmetProvider>
       <QueryClientProvider client={queryClient}>
-        <HashRouter>
+        <BrowserRouter>
           <AuthProvider>
             <Router />
+            <ScrollToTop />
             <Toaster
               position="top-right"
               toastOptions={{
@@ -57,7 +59,7 @@ function App() {
               }}
             />
           </AuthProvider>
-        </HashRouter>
+        </BrowserRouter>
       </QueryClientProvider>
     </HelmetProvider>
   );

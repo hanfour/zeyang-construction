@@ -83,14 +83,14 @@ const Header: React.FC = () => {
             </Link>
             
             {isAuthenticated && (user?.role === 'admin' || user?.role === 'editor') && (
-              <Link
-                to="/admin"
+              <a
+                href="/admin-dashboard.html"
                 className={`font-medium transition-colors hover:text-primary ${
                   isScrolled ? 'text-neutral-700' : 'text-white'
                 }`}
               >
                 管理後台
-              </Link>
+              </a>
             )}
           </nav>
         </div>

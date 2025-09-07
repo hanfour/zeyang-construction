@@ -8,7 +8,7 @@
   }
   
   body {
-    @apply text-gray-900 antialiased font-sans;
+    @apply text-gray-900 antialiased font-sans max-w-full overflow-x-hidden;
   }
   
   /* Hide scrollbar while keeping scrolling functionality */

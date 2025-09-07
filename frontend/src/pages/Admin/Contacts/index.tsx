@@ -71,8 +71,9 @@ const AdminContacts: React.FC = () => {
       });
 
       if (response.success && response.data) {
-        setContacts(response.data.items);
-        setTotalPages(response.data.pagination.pages);
+        // API 返回 contacts 而非 items
+        setContacts(response.data.contacts || response.data.items || []);
+        setTotalPages(response.data.pagination?.pages || 1);
       }
     } catch (error) {
       toast.error('無法載入聯絡表單');
@@ -271,6 +272,10 @@ const AdminContacts: React.FC = () => {
   };
 
   const toggleSelectAll = () => {
+    if (!contacts || contacts.length === 0) {
+      setSelectedContacts([]);
+      return;
+    }
     if (selectedContacts.length === contacts.length) {
       setSelectedContacts([]);
     } else {
@@ -278,7 +283,7 @@ const AdminContacts: React.FC = () => {
     }
   };
 
-  if (loading && contacts.length === 0) {
+  if (loading && (!contacts || contacts.length === 0)) {
     return (
       <div className="flex justify-center items-center min-h-[60vh]">
         <LoadingSpinner size="large" />
@@ -394,7 +399,7 @@ const AdminContacts: React.FC = () => {
               <th scope="col" className="px-6 py-3 text-left">
                 <input
                   type="checkbox"
-                  checked={selectedContacts.length === contacts.length && contacts.length > 0}
+                  checked={contacts && contacts.length > 0 && selectedContacts.length === contacts.length}
                   onChange={toggleSelectAll}
                   className="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
                 />
@@ -513,7 +518,7 @@ const AdminContacts: React.FC = () => {
           </tbody>
         </table>
 
-        {contacts.length === 0 && !loading && (
+        {(!contacts || contacts.length === 0) && !loading && (
           <div className="text-center py-12">
             <EnvelopeIcon className="mx-auto h-12 w-12 text-gray-400" />
             <p className="mt-2 text-gray-500">沒有找到符合條件的聯絡表單</p>

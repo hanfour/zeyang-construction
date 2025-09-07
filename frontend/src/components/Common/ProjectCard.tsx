@@ -31,7 +31,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) => {
   const imageUrl = project.main_image 
     ? getMediumImageUrl(project.main_image) || getImageUrl(project.main_image.file_path)
     : getPlaceholderImageUrl();
-  const altText = project.title;
+  const altText = project.name;
 
   return (
     <Link
@@ -61,7 +61,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) => {
         </div>
         
         <h3 className="text-lg font-semibold text-gray-900 group-hover:text-primary-600 transition-colors">
-          {project.title}
+          {project.name}
         </h3>
         
         {project.subtitle && (

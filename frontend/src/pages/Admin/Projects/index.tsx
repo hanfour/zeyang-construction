@@ -45,7 +45,7 @@ const AdminProjects: React.FC = () => {
   const [formImages, setFormImages] = useState<ProjectImage[]>([]);
   const [newImages, setNewImages] = useState<LocalImage[]>([]);
   const [formData, setFormData] = useState<ProjectFormData>({
-    title: '',
+    name: '',
     subtitle: '',
     category: undefined,
     status: 'planning',
@@ -100,8 +100,10 @@ const AdminProjects: React.FC = () => {
       });
 
       if (response.success && response.data) {
-        setProjects(response.data.items);
-        setTotalPages(response.data.pagination.pages);
+        // Handle both formats: items or projects
+        const projectsList = response.data.items || response.data.projects || [];
+        setProjects(projectsList);
+        setTotalPages(response.data.pagination?.pages || 1);
       }
     } catch (error) {
       toast.error('無法載入專案列表');
@@ -168,21 +170,48 @@ const AdminProjects: React.FC = () => {
           const files = newImages.map(img => img.file);
           const mainImageIndex = newImages.findIndex(img => img.isMain);
           
-          const uploadResponse = await projectService.uploadImages(
-            projectUuid,
-            files,
-            'gallery'
-          );
-          
-          if (uploadResponse.success && uploadResponse.data?.uploaded) {
-            const uploadedImages = uploadResponse.data.uploaded;
-            // 如果有標記主圖，設定主圖；否則設定第一張為主圖
-            const mainIndex = mainImageIndex >= 0 ? mainImageIndex : 0;
-            if (uploadedImages[mainIndex]) {
-              await projectService.setMainImage(projectUuid, uploadedImages[mainIndex].id);
+          // 逐一上傳圖片
+          const uploadedIds: number[] = [];
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const isMain = i === mainImageIndex;
+            
+            try {
+              // 創建單一檔案的 FormData
+              const uploadResponse = await projectService.uploadImages(
+                projectUuid,
+                [file],
+                isMain ? 'main' : 'gallery'
+              );
+              
+              console.log('Upload response:', uploadResponse);
+              
+              if (uploadResponse.success && uploadResponse.data?.id) {
+                // 處理可能的字串 ID 格式 (如 "img-10" 或純數字)
+                const imageId = typeof uploadResponse.data.id === 'string' && uploadResponse.data.id.startsWith('img-')
+                  ? parseInt(uploadResponse.data.id.replace('img-', ''))
+                  : uploadResponse.data.id;
+                
+                uploadedIds.push(imageId);
+                
+                // 如果這是主圖，設定為主圖
+                if (isMain && imageId) {
+                  try {
+                    await projectService.setMainImage(projectUuid, imageId);
+                  } catch (setMainError) {
+                    console.log('Set main image failed, but image was uploaded:', setMainError);
+                    // 不要因為設定主圖失敗而中斷整個流程
+                  }
+                }
+              }
+            } catch (uploadError) {
+              console.error('Single image upload failed:', uploadError);
+              // 繼續嘗試上傳其他圖片
             }
-          } else {
-            throw new Error('圖片上傳失敗');
+          }
+          
+          if (uploadedIds.length === 0) {
+            throw new Error('沒有圖片上傳成功');
           }
         } catch (imageError) {
           console.error('Image upload error:', imageError);
@@ -202,21 +231,49 @@ const AdminProjects: React.FC = () => {
     try {
       // 先設定基本資料
       setEditingProject(project);
-      setFormImages(project.images || []);
+      
+      // 將後端的圖片格式轉換為前端格式
+      const formatImages = (images: any[]): ProjectImage[] => {
+        return images.map(img => ({
+          ...img,
+          id: typeof img.id === 'string' && img.id.startsWith('img-') 
+            ? parseInt(img.id.replace('img-', '')) 
+            : img.id,
+          project_uuid: project.uuid,
+          image_type: img.type === 'main' ? 'main' : 'gallery',
+          alt_text: img.caption || '',
+          is_active: true
+        }));
+      };
+      
+      setFormImages(formatImages(project.images || []));
       
       // 重新獲取專案完整資訊，確保圖片資料是最新的
       const response = await projectService.getProject(project.uuid);
       if (response.success && response.data?.project.images) {
-        setFormImages(response.data.project.images);
+        // 添加主圖片到圖片列表（如果存在且不在列表中）
+        let allImages = [...response.data.project.images];
+        if (response.data.project.main_image && response.data.project.image_count > 0) {
+          const mainImageExists = allImages.some(img => 
+            img.file_path === response.data.project.main_image.file_path
+          );
+          if (!mainImageExists) {
+            allImages.unshift({
+              ...response.data.project.main_image,
+              type: 'main'
+            });
+          }
+        }
+        setFormImages(formatImages(allImages));
       }
     } catch (error) {
       console.error('Failed to fetch project details:', error);
       // 如果獲取失敗，仍然使用原有的圖片資料
-      setFormImages(project.images || []);
+      setFormImages(formatImages(project.images || []));
     }
     
     setFormData({
-      title: project.title,
+      name: project.name || project.name,
       subtitle: project.subtitle || '',
       category: project.category,
       status: project.status,
@@ -236,7 +293,7 @@ const AdminProjects: React.FC = () => {
       detail_content: project.detail_content || '',
       meta_title: project.meta_title || '',
       meta_description: project.meta_description || '',
-      custom_fields: project.custom_fields || [],
+      custom_fields: project.custom_fields ? (typeof project.custom_fields === 'string' ? JSON.parse(project.custom_fields) : project.custom_fields) : [],
       tags: project.tags?.map(tag => typeof tag === 'string' ? tag : tag.name) || [],
     });
     setIsModalOpen(true);
@@ -277,7 +334,7 @@ const AdminProjects: React.FC = () => {
     setFormImages([]);
     setNewImages([]);
     setFormData({
-      title: '',
+      name: '',
       subtitle: '',
       category: undefined,
       status: 'planning',
@@ -429,7 +486,7 @@ const AdminProjects: React.FC = () => {
                     <div>
                       <div className="flex items-center">
                         <p className="text-sm font-medium text-primary-600 truncate">
-                          {project.title}
+                          {project.name}
                         </p>
                       </div>
                       <div className="mt-1 flex items-center text-sm text-gray-500">
@@ -461,7 +518,7 @@ const AdminProjects: React.FC = () => {
                     >
                       <StarIcon className="h-5 w-5" />
                     </button>
-                    <button
+                    {/* <button
                       onClick={async () => {
                         setSelectedProject(project);
                         setImageModalOpen(true);
@@ -487,7 +544,7 @@ const AdminProjects: React.FC = () => {
                       title="管理圖片"
                     >
                       <PhotoIcon className="h-5 w-5" />
-                    </button>
+                    </button> */}
                     <button
                       onClick={() => handleEdit(project)}
                       className="p-2 text-gray-400 hover:text-gray-500 hover:bg-gray-100 rounded-md"
@@ -588,8 +645,8 @@ const AdminProjects: React.FC = () => {
                         type="text"
                         id="title"
                         required
-                        value={formData.title}
-                        onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full h-12 !pr-4 !pl-6 bg-gray-100 border-0 text-content-mobile lg:text-content-desktop focus:ring-0 focus:outline-none"
                       />
                     </div>
@@ -1138,7 +1195,7 @@ const AdminProjects: React.FC = () => {
           <Dialog.Panel className="mx-auto max-w-4xl w-full bg-white rounded-lg shadow-xl" style={{ maxHeight: '75dvh' }}>
             <div className="p-6 overflow-y-auto" style={{ maxHeight: 'calc(75dvh - 2rem)' }}>
               <Dialog.Title className="text-lg font-medium text-gray-900 mb-4">
-                {selectedProject?.title} - 圖片管理
+                {selectedProject?.name} - 圖片管理
               </Dialog.Title>
               
               {loadingImages ? (
