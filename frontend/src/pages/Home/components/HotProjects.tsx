@@ -14,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface Project {
   id: number;
+  uuid: string;
   name: string;
   subtitle?: string;
   category: string;
@@ -60,7 +61,7 @@ const HotProjects: React.FC = () => {
       try {
         setIsLoading(true);
         const apiUrl = import.meta.env.VITE_API_URL || '/api';
-        const response = await fetch(`${apiUrl}/projects/featured?limit=6&display_page=澤暘作品`);
+        const response = await fetch(`${apiUrl}/projects/featured?limit=6&display_page=熱銷個案`);
         
         if (!isMounted) return;
         
@@ -412,7 +413,7 @@ const HotProjects: React.FC = () => {
               onClick={() => {
                 const currentProject = projects[currentSlideIndex % projects.length];
                 if (currentProject) {
-                  window.location.href = `projects?project=${currentProject.id}`;
+                  window.location.href = `hot-projects/${currentProject.uuid}?${currentProject.name ? `name=${encodeURIComponent(currentProject.name)}` : ''}`;
                 }
               }}
               className="block hover:scale-105 transition-transform duration-300"

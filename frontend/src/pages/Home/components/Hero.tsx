@@ -53,7 +53,7 @@ const Hero: React.FC = () => {
                 }}
               >
                 <video 
-                  src="/images/index/pixta_121818857.mp4" 
+                  src="/images/index/pixta_127710062.mp4" 
                   autoPlay
                   loop
                   muted

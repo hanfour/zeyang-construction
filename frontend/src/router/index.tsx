@@ -15,6 +15,8 @@ const ProjectsPage = lazy(() => import('@/pages/Projects'));
 // Temporarily comment out ProjectDetail until it's implemented
 // const ProjectDetailPage = lazy(() => import('@/pages/ProjectDetail'));
 const DevelopmentPage = lazy(() => import('@/pages/Development'));
+const HotProjectsPage = lazy(() => import('@/pages/HotProjects'));
+const HotProjectDetailPage = lazy(() => import('@/pages/HotProjects/HotProjectDetail'));
 const ContactPage = lazy(() => import('@/pages/Contact'));
 const LoginPage = lazy(() => import('@/pages/Login'));
 
@@ -65,9 +67,7 @@ const Router = () => {
           </Suspense>
         } />
         <Route path="projects" element={
-          <Suspense fallback={<LoadingSpinner fullScreen />}>
-            <ProjectsPage />
-          </Suspense>
+          <Navigate to="/hot-projects" replace />
         } />
         <Route path="projects/:slug" element={
           <Suspense fallback={<LoadingSpinner fullScreen />}>
@@ -82,6 +82,16 @@ const Router = () => {
         <Route path="development" element={
           <Suspense fallback={<LoadingSpinner fullScreen />}>
             <DevelopmentPage />
+          </Suspense>
+        } />
+        <Route path="hot-projects" element={
+          <Suspense fallback={<LoadingSpinner fullScreen />}>
+            <HotProjectsPage />
+          </Suspense>
+        } />
+        <Route path="hot-projects/:slug" element={
+          <Suspense fallback={<LoadingSpinner fullScreen />}>
+            <HotProjectDetailPage />
           </Suspense>
         } />
         <Route path="contact" element={

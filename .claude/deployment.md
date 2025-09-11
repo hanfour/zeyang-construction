@@ -2,7 +2,7 @@
 
 ## 環境需求
 - Node.js 18+
-- MySQL 8.0+
+- MySQL 5.7.44-cll-lve
 - PM2
 - Nginx
 

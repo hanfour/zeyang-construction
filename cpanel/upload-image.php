@@ -1,6 +1,6 @@
 <?php
-// upload-image.php - 真實的圖片上傳處理
-// 將這個檔案放在 /public_html/zeyanggroup/api/ 目錄
+// upload-image.php - 簡單版本（只處理檔案上傳）
+// 將這個檔案放在 /public_html/api/ 目錄
 
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
@@ -82,7 +82,7 @@ if (!move_uploaded_file($file['tmp_name'], $targetPath)) {
     exit;
 }
 
-// 生成相對路徑（從網站根目錄）- 注意不要重複 /uploads/
+// 生成相對路徑（從網站根目錄）
 $relativePath = '/uploads/projects/' . $safeProjectId . '/' . $uniqueName;
 
 // 返回成功響應

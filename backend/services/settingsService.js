@@ -172,6 +172,7 @@ class SettingsService {
         case 'boolean':
           storageValue = value ? 'true' : 'false';
           break;
+        case 'text':
         case 'json':
           storageValue = value ? JSON.stringify(value) : null;
           break;

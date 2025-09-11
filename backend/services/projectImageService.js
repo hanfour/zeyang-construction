@@ -165,6 +165,87 @@ class ProjectImageService {
     }
   }
 
+  // Save image metadata (for images uploaded to PHP endpoint)
+  static async saveImageMetadata(identifier, imageData) {
+    const conn = await transaction();
+    
+    try {
+      // Get project
+      const project = await findOne(
+        'SELECT id, uuid FROM projects WHERE (uuid = ? OR slug = ?) AND is_active = true',
+        [identifier, identifier]
+      );
+
+      if (!project) {
+        throw new Error('Project not found');
+      }
+
+      // Get current max display order
+      const maxOrder = await findOne(
+        'SELECT MAX(display_order) as max_order FROM project_images WHERE project_uuid = ?',
+        [project.uuid]
+      );
+
+      const displayOrder = imageData.display_order !== undefined 
+        ? imageData.display_order 
+        : (maxOrder.max_order || 0) + 1;
+
+      // Insert image metadata
+      const sql = `
+        INSERT INTO project_images (
+          project_uuid, 
+          file_path, 
+          file_name, 
+          image_type, 
+          display_order,
+          mime_type,
+          file_size,
+          is_main,
+          is_active,
+          created_at,
+          updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
+      `;
+
+      const params = [
+        project.uuid,
+        imageData.file_path,
+        imageData.file_name,
+        imageData.type || 'gallery',
+        displayOrder,
+        imageData.mime_type || 'image/jpeg',
+        imageData.size || 0,
+        imageData.type === 'main' ? 1 : 0,
+        1
+      ];
+
+      const result = await conn.query(sql, params);
+
+      // If this is a main image, unset other main images
+      if (imageData.type === 'main') {
+        await conn.query(
+          'UPDATE project_images SET is_main = 0 WHERE project_uuid = ? AND id != ?',
+          [project.uuid, result.insertId]
+        );
+      }
+
+      await conn.commit();
+
+      return {
+        id: result.insertId,
+        file_path: imageData.file_path,
+        file_name: imageData.file_name,
+        type: imageData.type || 'gallery',
+        display_order: displayOrder
+      };
+
+    } catch (error) {
+      await conn.rollback();
+      logger.error('Error saving image metadata:', error);
+      throw error;
+    }
+  }
+
   // Update image details
   static async updateImage(identifier, imageId, updates) {
     try {

@@ -66,9 +66,10 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
   const menuItems = [
     { title: '關於澤暘', subtitle: 'ABOUT ZY', path: '/about' },
     { title: '開發專區', subtitle: 'LAND DEVELOPMENT', path: '/development' },
+    { title: '熱銷個案', subtitle: 'HOT PROJECTS', path: '/hot-projects' },
     { title: '澤暘團隊', subtitle: 'PARTNERS WITH US', path: '/team' },
     { title: '聯絡我們', subtitle: 'CONTACT US', path: '/contact' },
-    { title: '澤暘作品', subtitle: 'CLASSIC PROJECTS', path: '/projects' },
+    // { title: '澤暘作品', subtitle: 'CLASSIC PROJECTS', path: '/projects' },
   ];
 
   return (

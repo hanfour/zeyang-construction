@@ -1,16 +1,12 @@
 const express = require('express');
 const router = express.Router({ mergeParams: true }); // mergeParams to access project identifier
 const { body, param } = require('express-validator');
-const { authenticate, authorize } = require('../middleware/auth');
+const { authenticate, authorize, optionalAuth } = require('../middleware/auth');
 const { asyncHandler } = require('../middleware/errorHandler');
 const { handleValidationErrors } = require('../middleware/validation');
 const { uploadMultiple, handleMulterError, autoCleanup } = require('../middleware/upload');
 const ProjectImageService = require('../services/projectImageService');
 const { USER_ROLES, SUCCESS_MESSAGES, IMAGE_TYPES } = require('../config/constants');
-
-// Apply authentication to all image routes
-router.use(authenticate);
-router.use(authorize(USER_ROLES.ADMIN, USER_ROLES.EDITOR));
 
 // Validation rules
 const uploadImagesValidation = [
@@ -39,7 +35,7 @@ const reorderImagesValidation = [
   handleValidationErrors
 ];
 
-// Get all images for a project
+// Get all images for a project (public)
 router.get('/', asyncHandler(async (req, res) => {
   const { identifier } = req.params;
   const { image_type } = req.query;
@@ -52,8 +48,79 @@ router.get('/', asyncHandler(async (req, res) => {
   });
 }));
 
-// Upload images
-router.post('/',
+// Save image metadata (public endpoint for already uploaded images)
+// This endpoint is used after images are uploaded to PHP endpoint
+router.post('/', 
+  uploadImagesValidation,
+  asyncHandler(async (req, res) => {
+    const { identifier } = req.params;
+    const { file_path, file_name, type, display_order, mime_type, size } = req.body;
+    
+    // If it's a multipart upload with files, handle as before (requires auth)
+    if (req.files && req.files.length > 0) {
+      // This requires authentication
+      if (!req.user) {
+        return res.status(401).json({
+          success: false,
+          message: 'Authentication required for file upload'
+        });
+      }
+      
+      const { image_type = IMAGE_TYPES.GALLERY, alt_text } = req.body;
+      const results = await ProjectImageService.uploadImages(
+        identifier,
+        req.files,
+        {
+          image_type,
+          alt_text,
+          userId: req.user.id
+        }
+      );
+
+      return res.status(201).json({
+        success: true,
+        message: SUCCESS_MESSAGES.UPLOAD_SUCCESS,
+        data: {
+          uploaded: results.uploaded,
+          failed: results.failed
+        }
+      });
+    }
+    
+    // For metadata-only requests (image already uploaded to PHP)
+    try {
+      const imageData = {
+        project_id: identifier,
+        file_path,
+        file_name: file_name || 'Untitled',
+        type: type || 'gallery',
+        display_order: display_order || 0,
+        mime_type: mime_type || 'image/jpeg',
+        size: size || 0
+      };
+      
+      const result = await ProjectImageService.saveImageMetadata(identifier, imageData);
+      
+      res.status(201).json({
+        success: true,
+        message: 'Image metadata saved successfully',
+        data: result
+      });
+    } catch (error) {
+      console.error('Error saving image metadata:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to save image metadata',
+        error: error.message
+      });
+    }
+  })
+);
+
+// Upload images with files (admin/editor only)
+router.post('/upload',
+  authenticate,
+  authorize(USER_ROLES.ADMIN, USER_ROLES.EDITOR),
   autoCleanup,
   uploadMultiple,
   handleMulterError,
@@ -89,6 +156,10 @@ router.post('/',
     });
   })
 );
+
+// Apply authentication middleware for all routes below this point
+router.use(authenticate);
+router.use(authorize(USER_ROLES.ADMIN, USER_ROLES.EDITOR));
 
 // Update image details
 router.put('/:imageId', updateImageValidation, asyncHandler(async (req, res) => {

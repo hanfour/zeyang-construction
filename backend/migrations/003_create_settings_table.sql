@@ -4,7 +4,7 @@
 CREATE TABLE IF NOT EXISTS `settings` (
   `key` varchar(100) NOT NULL,
   `value` text,
-  `type` enum('string','number','boolean','json') DEFAULT 'string',
+  `type` enum('string','number','boolean','text') DEFAULT 'string',
   `category` varchar(50) DEFAULT NULL,
   `description` text,
   `updated_by` int DEFAULT NULL,

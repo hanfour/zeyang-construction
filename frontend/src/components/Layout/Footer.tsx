@@ -38,8 +38,8 @@ const Footer: React.FC = () => {
                     澤暘團隊
                   </Link>
                   <div className="w-px h-4 bg-neutral-400 lg:hidden"></div>
-                  <Link to="/projects" onClick={handleNavClick} className="text-black hover:text-primary transition-colors">
-                    澤暘作品
+                  <Link to="/hot-projects" onClick={handleNavClick} className="text-black hover:text-primary transition-colors">
+                    熱銷個案
                   </Link>
                   <div className="w-px h-4 bg-neutral-400 lg:hidden"></div>
                   <Link to="/development" onClick={handleNavClick} className="text-black hover:text-primary transition-colors">

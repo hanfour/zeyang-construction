@@ -427,7 +427,8 @@ const AdminProjects: React.FC = () => {
                 >
                   <option value="">全部頁面</option>
                   <option value="開發專區">開發專區</option>
-                  <option value="澤暘作品">澤暘作品</option>
+                  <option value="熱銷個案">熱銷個案</option>
+                  {/* <option value="澤暘作品">澤暘作品</option> 隱藏但資料庫保留 */}
                 </select>
                 <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
                   <svg className="w-5 h-5 text-primary-more" fill="currentColor" viewBox="0 0 20 20">
@@ -710,7 +711,8 @@ const AdminProjects: React.FC = () => {
                       >
                         <option value="">選擇上架頁面</option>
                         <option value="開發專區">開發專區</option>
-                        <option value="澤暘作品">澤暘作品</option>
+                        <option value="熱銷個案">熱銷個案</option>
+                        {/* <option value="澤暘作品">澤暘作品</option> 隱藏但資料庫保留 */}
                       </select>
                       <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
                         <svg className="w-5 h-5 text-primary-more" fill="currentColor" viewBox="0 0 20 20">
@@ -811,7 +813,7 @@ const AdminProjects: React.FC = () => {
                   )}
 
                   {formData.display_page !== '開發專區' && (
-                    <div>
+                    <div className='hidden'>
                       <label htmlFor="unit_count" className="block text-content-mobile lg:text-content-desktop font-medium text-gray-700 mb-1 tracking-wider">
                         戶數
                       </label>
@@ -856,7 +858,7 @@ const AdminProjects: React.FC = () => {
                   )}
 
                   {formData.display_page !== '開發專區' && (
-                    <div className="sm:col-span-2">
+                    <div>
                       <label htmlFor="booking_phone" className="block text-content-mobile lg:text-content-desktop font-medium text-gray-700 mb-1 tracking-wider">
                         預約專線
                       </label>
@@ -1140,7 +1142,7 @@ const AdminProjects: React.FC = () => {
                     )}
                   </div>
 
-                  <div className="sm:col-span-2">
+                  <div className="hidden sm:col-span-2">
                     <label className="inline-flex items-center">
                       <input
                         type="checkbox"

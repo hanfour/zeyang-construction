@@ -34,7 +34,7 @@ const Header: React.FC = () => {
               </span>
               <div className={`ml-3 ${isScrolled ? 'text-neutral-700' : 'text-white'}`}>
                 <p className="text-sm font-medium leading-tight">澤暘建設股份有限公司</p>
-                <p className="text-xs opacity-80">Ze Yang Construction Co., Ltd.</p>
+                <p className="text-xs opacity-80">ZeYang Construction Co., Ltd.</p>
               </div>
             </div>
           </Link>
@@ -51,7 +51,7 @@ const Header: React.FC = () => {
             </Link>
             <Link 
               to="/projects" 
-              className={`font-medium transition-colors hover:text-primary ${
+              className={`hidden font-medium transition-colors hover:text-primary ${
                 isScrolled ? 'text-neutral-700' : 'text-white'
               }`}
             >
@@ -64,6 +64,14 @@ const Header: React.FC = () => {
               }`}
             >
               開發專區
+            </Link>
+            <Link 
+              to="/hot-projects" 
+              className={`font-medium transition-colors hover:text-primary ${
+                isScrolled ? 'text-neutral-700' : 'text-white'
+              }`}
+            >
+              熱銷個案
             </Link>
             <Link 
               to="/team" 

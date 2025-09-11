@@ -116,6 +116,13 @@ const TeamPage: React.FC = () => {
 
   const teamMembers = [
     {
+      logoSrc: "/images/team/logo-andrewLiang.jpg",
+      logoAlt: "梁丕昇建築師事務所",
+      title: "梁丕昇建築師事務所",
+      description: "以藝術美學為建築基底，融合城市人文底蘊，打造樸實細膩的建築格調，輝映住戶的品味與生活。",
+      category: "建築規劃"
+    },
+    {
       logoSrc: "/images/team/logo-pga.png",
       logoAlt: "PGA 周簡建築師事務所",
       title: "PGA 周簡建築師事務所",

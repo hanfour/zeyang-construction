@@ -52,10 +52,11 @@ export interface Project {
   uuid: string;
   slug: string;
   name: string;
+  title?: string; // 有時候 API 返回 title 而不是 name
   subtitle?: string;
   category?: '住宅' | '商辦' | '公共工程' | '其他';
   status?: 'planning' | 'pre_sale' | 'on_sale' | 'sold_out' | 'completed';
-  display_page?: '開發專區' | '澤暘作品';
+  display_page?: '開發專區' | '澤暘作品' | '熱銷個案';
   location: string;
   base_address?: string;
   year?: number;

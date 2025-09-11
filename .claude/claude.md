@@ -5,7 +5,7 @@
 - **專案名稱**: ZeYang
 - **專案類型**: 全端網站應用程式（澤暘品牌與管理系統）
 - **開發語言**: JavaScript (Node.js + React)
-- **資料庫**: MySQL 8.0+
+- **資料庫**: MySQL 5.7.44-cll-lve
 - **目標用戶**: 澤暘品牌
 - **核心功能**: 專案展示、後台管理、圖片處理、聯絡表單
 
@@ -16,7 +16,7 @@
 後端:
   - 框架: Express.js 4.18+
   - 語言: Node.js 18+
-  - 資料庫: MySQL 8.0
+  - 資料庫: MySQL 5.7.44-cll-lve
   - ORM: 原生 MySQL2
   - 認證: JWT + bcrypt
   - 檔案處理: Multer + Sharp

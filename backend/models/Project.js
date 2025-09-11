@@ -51,16 +51,14 @@ class Project {
         COUNT(DISTINCT pi.id) as image_count,
         GROUP_CONCAT(DISTINCT t.name) as tags,
         (SELECT file_path FROM project_images 
-         WHERE project_uuid = p.uuid AND image_type = 'main' AND is_active = true 
+         WHERE project_id = p.id AND type = 'main' 
          ORDER BY display_order LIMIT 1) as main_image_path,
-        (SELECT thumbnails FROM project_images 
-         WHERE project_uuid = p.uuid AND image_type = 'main' AND is_active = true 
-         ORDER BY display_order LIMIT 1) as main_image_thumbnails
+        (SELECT NULL) as main_image_thumbnails
       FROM projects p
       LEFT JOIN users u1 ON p.created_by = u1.id
       LEFT JOIN users u2 ON p.updated_by = u2.id
-      LEFT JOIN project_images pi ON p.uuid = pi.project_uuid AND pi.is_active = true
-      LEFT JOIN project_tags pt ON p.uuid = pt.project_uuid
+      LEFT JOIN project_images pi ON p.id = pi.project_id
+      LEFT JOIN project_tags pt ON p.id = pt.project_id
       LEFT JOIN tags t ON pt.tag_id = t.id
       WHERE 1=1
     `;
@@ -229,20 +227,20 @@ class Project {
 
     if (!project) return null;
 
-    // Get images
+    // Get images - 使用實際的資料庫結構
     const images = await query(
       `SELECT * FROM project_images 
-       WHERE project_uuid = ? AND is_active = true
-       ORDER BY image_type, display_order, id`,
-      [project.uuid]
+       WHERE project_id = ?
+       ORDER BY CASE WHEN type = 'main' THEN 0 ELSE 1 END, display_order, id`,
+      [project.id]
     );
 
     // Get tags
     const tags = await query(
       `SELECT t.* FROM tags t
        JOIN project_tags pt ON t.id = pt.tag_id
-       WHERE pt.project_uuid = ?`,
-      [project.uuid]
+       WHERE pt.project_id = ?`,
+      [project.id]
     );
 
     // Parse JSON fields for images

@@ -18,6 +18,20 @@
 
 澤暘建設秉持「用心品質、創新價值」之核心精神，深耕台灣土地多年，以深厚的在地情感，精雕細琢每一建築細節，追求完美居住體驗。澤暘建設相信，好的住宅不僅是建築本身，更是生活價值的延伸與呈現。
 
+## 🚀 線上展示
+
+- **前端網站**: https://frontend-nmd0lcwi9-hanfours-projects.vercel.app
+- **管理後台**: https://zeyanggroup.com.tw/admin
+- **API 端點**: https://zeyanggroup.com.tw/api
+
+## 📁 專案結構
+
+詳細專案結構請參考 [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md)
+
+## 🔧 最近修復
+
+**圖片上傳問題已解決** ✅ - 修復了 API 回應中 `images` 陣列為空的問題，詳細解決方案請參考 [IMAGE_UPLOAD_SOLUTION.md](./IMAGE_UPLOAD_SOLUTION.md)
+
 ### 🌟 核心理念
 
 - **🏠 HOME OF DREAMS** - 築夢之家，為每個家庭打造理想居住空間

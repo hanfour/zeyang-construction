@@ -7,7 +7,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'default-zeyang-songjiang',
     uuid: 'default-zeyang-songjiang',
-    title: '澤暘松江',
+    name: '澤暘松江',
     location: '台北市中山區',
     base_address: '台北市中山區松江路23-5號',
     year: '2025',
@@ -47,7 +47,7 @@ export const defaultProjects: Project[] = [
       }
     ],
     tags: [],
-    display_page: '澤暘作品',
+    display_page: '熱銷個案',
     slug: 'zeyang-songjiang',
     created_at: '2024-01-01T00:00:00.000Z',
     updated_at: '2024-01-01T00:00:00.000Z'
@@ -56,7 +56,7 @@ export const defaultProjects: Project[] = [
   {
     id: 'default-zhongshan',
     uuid: 'default-zhongshan',
-    title: '中山區',
+    name: '中山區',
     location: '台北市中山區',
     main_image: {
       id: 'img-zhongshan-1',
