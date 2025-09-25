@@ -112,7 +112,7 @@ const HotProjectDetail: React.FC = () => {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <p className="text-gray-500 text-lg mb-4">專案不存在</p>
+          <p className="text-gray-500 text-content-mobile lg:text-content-desktop mb-4">專案不存在</p>
           {/* Return to List Button */}
           <div className="py-12">
             <div className="container mx-auto px-4 text-center">
@@ -199,16 +199,16 @@ const HotProjectDetail: React.FC = () => {
             <div className="space-y-6">
               <div>
                 <div className="flex flex-wrap items-baseline gap-4 mb-2">
-                  <h1 className="text-3xl md:text-4xl font-bold text-gray-900">
+                  <h1 className="text-main-title-mobile lg:text-main-title-desktop font-bold text-gray-900">
                     {project.title}
                   </h1>
-                  {/* Location */}
-                  {project.location && (
-                    <p className="text-lg text-gray-600">/ {project.location}</p>
+                  {/* Year */}
+                  {project.year && (
+                    <p className="text-content-mobile lg:text-content-desktop text-gray-600">/ {project.year}</p>
                   )}
                 </div>
                 {project.subtitle && (
-                  <p className="text-lg text-gray-600">{project.subtitle}</p>
+                  <p className="text-content-mobile lg:text-content-desktop text-gray-600">{project.subtitle}</p>
                 )}
               </div>
 
@@ -446,7 +446,7 @@ const HotProjectDetail: React.FC = () => {
                       {allImages.length > 6 && (
                         <div className="absolute inset-0 bg-black bg-opacity-60 flex items-center justify-center hover:bg-opacity-70 transition-opacity">
                           <div className="text-white text-center">
-                            <div className="text-lg font-semibold">更多照片</div>
+                            <div className="text-content-mobile lg:text-content-desktop font-semibold">更多照片</div>
                             <div className="text-2xl font-bold">+{allImages.length - 6}</div>
                           </div>
                         </div>

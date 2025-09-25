@@ -9,14 +9,14 @@ const Hero: React.FC = () => {
     // 初始化滾動位置
     setScrollY(window.scrollY || window.pageYOffset || 0);
     setIsReady(true);
-    
+
     let ticking = false;
-    
+
     const updateScrollY = () => {
       setScrollY(window.scrollY || window.pageYOffset || 0);
       ticking = false;
     };
-    
+
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(updateScrollY);
@@ -30,12 +30,24 @@ const Hero: React.FC = () => {
     }, 0);
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    
+
     return () => {
       clearTimeout(timer);
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  const handleScrollDown = () => {
+    const nextSection = document.querySelector('section:nth-of-type(2)');
+    if (nextSection) {
+      nextSection.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.scrollTo({
+        top: window.innerHeight,
+        behavior: 'smooth'
+      });
+    }
+  };
   return (
     <section className="relative w-full h-screen overflow-hidden">
       <div className="relative w-full h-full p-4">
@@ -127,6 +139,35 @@ const Hero: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Scroll Down Indicator */}
+      <button
+        onClick={handleScrollDown}
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-30 lg:cursor-pointer group"
+        aria-label="Scroll down"
+      >
+        <div className="flex flex-col items-center gap-2">
+          {/* Mouse Icon */}
+          <div className="w-6 h-10 border-2 border-white rounded-full relative overflow-hidden opacity-80 group-hover:opacity-100 transition-opacity">
+            <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-1.5 h-1.5 bg-white rounded-full animate-mouse-scroll" />
+          </div>
+          {/* Arrow */}
+          <svg
+            className="w-5 h-5 text-white opacity-80 group-hover:opacity-100 animate-bounce-arrow"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M19 14l-7 7m0 0l-7-7m7 7V3"
+            />
+          </svg>
+        </div>
+      </button>
     </section>
   );
 };

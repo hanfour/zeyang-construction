@@ -358,7 +358,7 @@ const AnimatedSections: React.FC = () => {
   return (
     <>
       {/* 桌機版：使用固定容器 */}
-      <div className="hidden md:block w-full pb-24">
+      <section className="hidden md:block w-full pb-24">
         <div ref={containerRef} className="relative w-full h-screen overflow-hidden">
           {/* 築夢區塊 */}
           <div ref={dreamSectionDesktopRef} className="section-dream absolute inset-0">
@@ -495,10 +495,10 @@ const AnimatedSections: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* 手機版：獨立區塊 */}
-      <div className="md:hidden w-full pb-16">
+      <section className="md:hidden w-full pb-16">
         {/* 築夢區塊 */}
         <div ref={dreamSectionMobileRef} className="section-dream relative h-screen">
           <div ref={dreamBgMobileRef} className="absolute inset-0 w-full h-full">
@@ -637,7 +637,7 @@ const AnimatedSections: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 };

@@ -60,9 +60,9 @@ export const defaultProjects: Project[] = [
     location: '台北市中山區',
     main_image: {
       id: 'img-zhongshan-1',
-      file_path: '/images/project/img-work-1.png',
-      file_name: 'img-work-1.png',
-      mime_type: 'image/png',
+      file_path: '/images/development/img-work-1.jpg',
+      file_name: 'img-work-1.jpg',
+      mime_type: 'image/jpg',
       size: 0,
       type: 'main' as const,
       created_at: '2024-01-01T00:00:00.000Z',

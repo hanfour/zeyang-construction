@@ -62,9 +62,14 @@ const Footer: React.FC = () => {
               </div>
 
               {/* Address */}
-              <div className="text-content-mobile lg:text-content-desktop text-black text-center lg:text-right">
+              <Link to="https://maps.app.goo.gl/jmPetBUXbvkVXcKB9" target="_blank" rel="noopener noreferrer" className="text-content-mobile lg:text-content-desktop text-black text-center lg:text-right flex justify-center lg:justify-end items-center gap-2">
                 <p>台北市大安區安和路二段213號3樓之2</p>
-              </div>
+                <img 
+                  src="/images/icons/google-maps_2702604.png" 
+                  alt="google map" 
+                  className="h-4 w-4 cursor-pointer transition-transform duration-300 hover:scale-110"
+                />
+              </Link>
 
               {/* Copyright */}
               <div className="text-[8px] lg:text-xs text-black text-center lg:text-right">

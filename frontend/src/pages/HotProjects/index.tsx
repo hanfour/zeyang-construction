@@ -133,7 +133,7 @@ const HotProjects: React.FC = () => {
                       </div>
                     )}
                     {project.status === 'on_sale' && (
-                      <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      <div className="absolute top-4 right-4 bg-red-500 text-white px-3 py-1 rounded-full text-content-mobile lg:text-content-desktop font-semibold">
                         熱銷中
                       </div>
                     )}
@@ -141,7 +141,12 @@ const HotProjects: React.FC = () => {
 
                   {/* Project Info */}
                   <div className="p-6">
-                    <h3 className="text-xl font-bold text-gray-900 mb-2">{project.title || project.name}</h3>
+                    <div className="">
+                      <h3 className="text-sub-title-mobile lg:text-sub-title-desktop font-bold text-gray-900 mb-2">{project.title || project.name}</h3>
+                      {project.year && (
+                        <div className='flex justify-start items-center gap-2'>/<span className='text-gray-500 text-content-mobile lg:text-content-desktop'>{project.year}</span></div>
+                      )}
+                    </div>
                     
                     {project.location && (
                       <div className="flex items-center text-gray-600 mb-2">
@@ -149,12 +154,12 @@ const HotProjects: React.FC = () => {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
-                        <span className="text-sm">{project.location}</span>
+                        <span className="text-content-mobile lg:text-content-desktop">{project.location}</span>
                       </div>
                     )}
 
                     {project.base_address && (
-                      <p className="text-gray-500 text-sm mb-4">{project.base_address}</p>
+                      <p className="text-gray-500 text-content-mobile lg:text-content-desktop mb-4">{project.base_address}</p>
                     )}
                   </div>
                 </div>

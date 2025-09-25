@@ -32,3 +32,34 @@
   pointer-events: none;
   animation-iteration-count: infinite;
 }
+
+/* Mouse scroll animation */
+@keyframes mouse-scroll {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+}
+
+.animate-mouse-scroll {
+  animation: mouse-scroll 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Arrow bounce animation */
+@keyframes bounce-arrow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.animate-bounce-arrow {
+  animation: bounce-arrow 2s ease-in-out infinite;
+  animation-delay: 0.5s;
+}

@@ -221,7 +221,7 @@ const NavigationMenu: React.FC<NavigationMenuProps> = ({ isOpen, onClose }) => {
                     <div className="w-full h-full bg-gradient-to-br from-neutral-300 to-neutral-400 relative">
                       <motion.img 
                         key={`image-${animationKey}`}
-                        src="/images/澤暘建設.webp" 
+                        src="/images/zeyang_menu.jpg" 
                         alt="澤暘建設" 
                         className="h-full w-full object-cover object-[50%_50%]"
                         initial={{ 
