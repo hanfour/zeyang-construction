@@ -64,13 +64,14 @@ const Hero: React.FC = () => {
                   willChange: 'transform',
                 }}
               >
-                <video 
-                  src="/images/index/pixta_127710062.mp4" 
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="w-full h-full object-cover object-center"
+                <iframe 
+                  src="https://www.youtube.com/embed/PdUtkMAetOA?si=4IPg8A0LiU45LwNl&autoplay=1&loop=1&mute=1&playlist=PdUtkMAetOA&controls=0&modestbranding=1&rel=0&showinfo=0"
+                  title="YouTube video player"
+                  style={{ border: 0 }}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="w-full h-full"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
