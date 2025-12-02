@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Project } from '@/types';
 import projectService from '@/services/project.service';
 import { getImageUrl } from '@/utils/image';
@@ -76,9 +77,19 @@ const HotProjects: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white" style={{ touchAction: 'pan-y' }}>
-      {/* Top Banner Section */}
-      <PageBanner config={bannerConfig}>
+    <>
+      <Helmet>
+        <title>熱銷個案 - 澤暘建設</title>
+        <meta name="description" content="澤暘建設精選熱銷專案展示，涵蓋住宅、商辦、公共工程等多樣化建案。探索澤暘用心品質、創新價值的建築作品。" />
+        <meta property="og:title" content="熱銷個案 - 澤暘建設" />
+        <meta property="og:description" content="澤暘建設精選熱銷專案展示，涵蓋住宅、商辦、公共工程等多樣化建案。探索澤暘用心品質、創新價值的建築作品。" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://zeyanggroup.com.tw/hot-projects" />
+        <link rel="canonical" href="https://zeyanggroup.com.tw/hot-projects" />
+      </Helmet>
+      <div className="min-h-screen bg-white" style={{ touchAction: 'pan-y' }}>
+        {/* Top Banner Section */}
+        <PageBanner config={bannerConfig}>
         {/* Menu Button */}
         <MenuButton 
           isOpen={isMenuOpen} 
@@ -168,7 +179,8 @@ const HotProjects: React.FC = () => {
           )}
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 };
 

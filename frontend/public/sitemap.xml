@@ -2,48 +2,48 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- 首頁 -->
   <url>
-    <loc>https://yourwebsite.com/</loc>
-    <lastmod>2025-08-16</lastmod>
+    <loc>https://zeyanggroup.com.tw/</loc>
+    <lastmod>2025-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  
+
   <!-- 關於我們 -->
   <url>
-    <loc>https://yourwebsite.com/about</loc>
-    <lastmod>2025-08-16</lastmod>
+    <loc>https://zeyanggroup.com.tw/about</loc>
+    <lastmod>2025-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
+
   <!-- 團隊介紹 -->
   <url>
-    <loc>https://yourwebsite.com/team</loc>
-    <lastmod>2025-08-16</lastmod>
+    <loc>https://zeyanggroup.com.tw/team</loc>
+    <lastmod>2025-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  
-  <!-- 專案作品 -->
+
+  <!-- 熱門專案 -->
   <url>
-    <loc>https://yourwebsite.com/projects</loc>
-    <lastmod>2025-08-16</lastmod>
+    <loc>https://zeyanggroup.com.tw/hot-projects</loc>
+    <lastmod>2025-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
-  
+
   <!-- 開發案 -->
   <url>
-    <loc>https://yourwebsite.com/development</loc>
-    <lastmod>2025-08-16</lastmod>
+    <loc>https://zeyanggroup.com.tw/development</loc>
+    <lastmod>2025-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
-  
+
   <!-- 聯絡我們 -->
   <url>
-    <loc>https://yourwebsite.com/contact</loc>
-    <lastmod>2025-08-16</lastmod>
+    <loc>https://zeyanggroup.com.tw/contact</loc>
+    <lastmod>2025-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

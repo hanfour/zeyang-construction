@@ -93,6 +93,20 @@ const ContactPage: React.FC = () => {
       <Helmet>
         <title>聯絡我們 - 澤暘建設</title>
         <meta name="description" content="澤暘建設提供專業建案諮詢、購屋需求規劃、土地開發與都更合建服務。立即聯絡我們，為您的理想家園與土地價值打造最佳方案。" />
+        <meta property="og:title" content="聯絡我們 - 澤暘建設" />
+        <meta property="og:description" content="澤暘建設提供專業建案諮詢、購屋需求規劃、土地開發與都更合建服務。立即聯絡我們，為您的理想家園與土地價值打造最佳方案。" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://zeyanggroup.com.tw/contact" />
+        <link rel="canonical" href="https://zeyanggroup.com.tw/contact" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ContactPoint',
+            contactType: 'Customer Service',
+            availableLanguage: 'zh-TW',
+            areaServed: 'TW'
+          })}
+        </script>
       </Helmet>
 
       {/* Hero Section */}

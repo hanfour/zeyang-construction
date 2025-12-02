@@ -19,7 +19,7 @@ Disallow: /test/
 Disallow: /dev/
 
 # Sitemap 位置
-Sitemap: https://yourwebsite.com/sitemap.xml
+Sitemap: https://zeyanggroup.com.tw/sitemap.xml
 
 # 特定搜尋引擎設定
 User-agent: Googlebot

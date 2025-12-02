@@ -12,8 +12,7 @@ const HomePage = lazy(() => import('@/pages/Home'));
 const AboutPage = lazy(() => import('@/pages/About'));
 const TeamPage = lazy(() => import('@/pages/Team'));
 const ProjectsPage = lazy(() => import('@/pages/Projects'));
-// Temporarily comment out ProjectDetail until it's implemented
-// const ProjectDetailPage = lazy(() => import('@/pages/ProjectDetail'));
+const ProjectDetailPage = lazy(() => import('@/pages/ProjectDetail'));
 const DevelopmentPage = lazy(() => import('@/pages/Development'));
 const HotProjectsPage = lazy(() => import('@/pages/HotProjects'));
 const HotProjectDetailPage = lazy(() => import('@/pages/HotProjects/HotProjectDetail'));
@@ -71,12 +70,7 @@ const Router = () => {
         } />
         <Route path="projects/:slug" element={
           <Suspense fallback={<LoadingSpinner fullScreen />}>
-            <div className="container mx-auto px-4 py-8">
-              <div className="text-center">
-                <h1 className="text-2xl font-bold text-gray-900 mb-4">專案詳情頁面</h1>
-                <p className="text-gray-600">此頁面正在開發中...</p>
-              </div>
-            </div>
+            <ProjectDetailPage />
           </Suspense>
         } />
         <Route path="development" element={

@@ -123,7 +123,21 @@ const AboutPage: React.FC = () => {
     <>
       <Helmet>
         <title>關於澤暘 - 澤暘建設</title>
-        <meta name="description" content="築的不只是房子，更是一種生活價值" />
+        <meta name="description" content="澤暘建設深耕土地多年，相信好的住宅不僅是建築本身，更是生活價值的延伸與呈現。用心品質，創新價值。" />
+        <meta property="og:title" content="關於澤暘 - 澤暘建設" />
+        <meta property="og:description" content="澤暘建設深耕土地多年，相信好的住宅不僅是建築本身，更是生活價值的延伸與呈現。用心品質，創新價值。" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://zeyanggroup.com.tw/about" />
+        <link rel="canonical" href="https://zeyanggroup.com.tw/about" />
+        <script type="application/ld+json">
+          {JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: '澤暘建設',
+            url: 'https://zeyanggroup.com.tw',
+            description: '澤暘建設深耕土地多年，相信好的住宅不僅是建築本身，更是生活價值的延伸與呈現。用心品質，創新價值。'
+          })}
+        </script>
       </Helmet>
 
       {/* Hero Section */}
